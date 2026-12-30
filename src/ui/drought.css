@@ -1,0 +1,1092 @@
+.drought-preview-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  min-height: 48px;
+  padding: 7px 12px;
+  border-radius: 8px;
+  border: 1px dashed rgba(217, 178, 106, 0.62);
+  background: rgba(27, 25, 48, 0.66);
+  color: #f2e8d5;
+  cursor: pointer;
+  line-height: 1.15;
+}
+
+.drought-preview-btn span {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 1.02rem;
+  font-weight: 600;
+  color: #ffc46b;
+}
+
+.drought-preview-btn small {
+  font-size: 0.62rem;
+  color: #a996c4;
+}
+
+.drought-preview-btn:hover {
+  border-style: solid;
+  border-color: #d9b26a;
+  background: rgba(46, 39, 69, 0.92) !important;
+}
+
+/* ============================================================
+   Drought scene — first finished visual slice
+   Full-bleed painted world, one objective, one primary button.
+   ============================================================ */
+
+.drought-screen {
+  --d-night: #1b1930;
+  --d-panel: #2e2745;
+  --d-mist: #a996c4;
+  --d-blossom: #d88bb5;
+  --d-gold: #d9b26a;
+  --d-lantern: #ffc46b;
+  --d-vermilion: #b5462f;
+  --d-ivory: #f2e8d5;
+  --d-water: #4f9da6;
+  position: relative;
+  width: 100%;
+  height: 100dvh;
+  min-height: 560px;
+  overflow: hidden;
+  background: var(--d-night);
+  color: var(--d-ivory);
+  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  isolation: isolate;
+}
+
+.drought-screen button {
+  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+}
+
+/* ---------- Top bar ---------- */
+.drought-top {
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 60px;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 0 20px;
+  background: linear-gradient(180deg, rgba(22, 19, 43, 0.96) 0%, rgba(22, 19, 43, 0.78) 78%, rgba(22, 19, 43, 0) 100%);
+}
+
+.drought-brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 1.04rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--d-gold);
+  white-space: nowrap;
+}
+
+.drought-brand-mark {
+  color: var(--d-lantern);
+  font-size: 1.1rem;
+}
+
+.drought-brand-short {
+  display: none;
+}
+
+.drought-stats {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: auto;
+}
+
+.drought-stat {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 42px;
+  padding: 4px 12px;
+  border: 1px solid rgba(217, 178, 106, 0.28);
+  border-radius: 10px;
+  background: rgba(35, 29, 58, 0.78);
+  backdrop-filter: blur(8px);
+}
+
+.drought-stat-icon {
+  font-size: 0.95rem;
+  line-height: 1;
+}
+
+.drought-stat-icon.aether {
+  color: #7bc5cc;
+  text-shadow: 0 0 10px rgba(79, 157, 166, 0.85);
+}
+
+.drought-stat-icon.spark {
+  color: var(--d-lantern);
+  text-shadow: 0 0 10px rgba(255, 196, 107, 0.75);
+}
+
+.drought-stat-copy {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.08;
+  white-space: nowrap;
+}
+
+.drought-stat-copy small {
+  font-size: 0.6rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--d-mist);
+}
+
+.drought-stat-copy strong {
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--d-ivory);
+  font-variant-numeric: tabular-nums;
+}
+
+.drought-stat-copy strong i {
+  font-style: normal;
+  font-weight: 500;
+  font-size: 0.7rem;
+  color: var(--d-mist);
+  opacity: 0.8;
+}
+
+.drought-stat.day .drought-stat-copy strong {
+  color: var(--d-gold);
+}
+
+.drought-stat.orb .drought-stat-copy strong {
+  color: var(--d-lantern);
+}
+
+.drought-mute {
+  min-height: 44px;
+  padding: 0 12px;
+  border: 1px solid rgba(217, 178, 106, 0.3);
+  border-radius: 10px;
+  background: rgba(35, 29, 58, 0.78);
+  color: var(--d-ivory);
+  font-size: 0.72rem;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.drought-mute:hover {
+  border-color: var(--d-gold);
+  color: var(--d-lantern);
+}
+
+/* ---------- Painted map ---------- */
+.drought-map {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  overflow: hidden;
+  background: #141226;
+}
+
+.drought-map-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 56% 46%;
+  user-select: none;
+  transition: opacity 1.7s ease, transform 8s ease;
+  will-change: opacity, transform;
+}
+
+.drought-map-img.showing {
+  opacity: 1;
+}
+
+.drought-map-img.leaving {
+  opacity: 0;
+}
+
+.drought-screen[data-scene='drought'] .drought-map-img.showing {
+  animation: droughtDrift 38s ease-in-out infinite alternate;
+}
+
+.drought-map-shade {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg, rgba(20, 16, 40, 0.62) 0%, rgba(20, 16, 40, 0) 17%, rgba(20, 16, 40, 0) 58%, rgba(18, 14, 36, 0.5) 100%),
+    linear-gradient(90deg, rgba(18, 14, 36, 0.36) 0%, rgba(18, 14, 36, 0) 38%);
+  pointer-events: none;
+}
+
+.drought-village-glow {
+  position: absolute;
+  left: 13%;
+  top: 63%;
+  width: 22%;
+  aspect-ratio: 1.4;
+  background: radial-gradient(ellipse, rgba(255, 196, 107, 0.26) 0%, rgba(255, 196, 107, 0.08) 38%, rgba(255, 196, 107, 0) 70%);
+  opacity: 0;
+  transition: opacity 2s ease 0.7s;
+  pointer-events: none;
+  mix-blend-mode: screen;
+}
+
+.drought-village-glow.on {
+  opacity: 1;
+}
+
+.drought-river-shine {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.drought-river-shine path {
+  fill: none;
+  stroke: rgba(225, 251, 255, 0.72);
+  stroke-width: 3.2;
+  stroke-linecap: round;
+  stroke-dasharray: 10 34;
+  filter: drop-shadow(0 0 6px rgba(130, 228, 238, 0.85));
+  animation: riverShimmer 5.2s linear infinite;
+}
+
+.drought-river-shine path.late {
+  stroke-width: 1.6;
+  stroke: rgba(255, 255, 255, 0.55);
+  stroke-dasharray: 4 46;
+  animation-duration: 7.4s;
+  animation-direction: reverse;
+}
+
+@keyframes riverShimmer {
+  from { stroke-dashoffset: 88; }
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes droughtDrift {
+  from { transform: scale(1.035) translate3d(0, 0, 0); }
+  to { transform: scale(1.085) translate3d(-1.1%, -0.7%, 0); }
+}
+
+/* Rain effect */
+.drought-rain {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.drought-rain span {
+  position: absolute;
+  top: -12%;
+  width: 1.5px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, rgba(220, 246, 255, 0) 0%, rgba(220, 246, 255, 0.95) 45%, rgba(175, 226, 240, 0) 100%);
+  transform: rotate(11deg);
+  animation: droughtRain linear infinite;
+  filter: drop-shadow(0 0 2px rgba(184, 236, 250, 0.6));
+}
+
+@keyframes droughtRain {
+  0% { transform: translate(0, 0) rotate(11deg); }
+  88% { opacity: 1; }
+  100% { transform: translate(-120px, 125vh) rotate(11deg); opacity: 0; }
+}
+
+/* Map pins */
+.drought-place-pin {
+  position: absolute;
+  z-index: 6;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 9px 4px 6px;
+  border-radius: 999px;
+  background: rgba(22, 18, 42, 0.7);
+  border: 1px solid rgba(217, 178, 106, 0.35);
+  color: var(--d-ivory);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  backdrop-filter: blur(5px);
+  pointer-events: none;
+}
+
+.drought-place-pin .pin-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--d-lantern);
+  box-shadow: 0 0 0 3px rgba(255, 196, 107, 0.22), 0 0 10px rgba(255, 196, 107, 0.8);
+}
+
+.drought-place-pin.headwaters { left: 54%; top: 18%; }
+.drought-place-pin.riverbed { left: 49.5%; top: 41.5%; transform: translateX(-50%); }
+.drought-place-pin.village { left: 7%; top: 55%; }
+
+/* Well markers */
+.drought-well-marks {
+  position: absolute;
+  inset: 0;
+  z-index: 7;
+  pointer-events: none;
+}
+
+.well-mark {
+  position: absolute;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: rgba(30, 80, 92, 0.9);
+  border: 1px solid #8ed6de;
+  color: #e9fbff;
+  font-size: 0.64rem;
+  font-weight: 700;
+  box-shadow: 0 0 14px rgba(111, 208, 224, 0.5);
+}
+
+.well-mark::before {
+  content: '';
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  margin-right: 5px;
+  border-radius: 50%;
+  background: #b9f1f7;
+}
+
+.well-mark.w1 { left: 26%; top: 55%; }
+.well-mark.w2 { left: 32%; top: 62%; }
+.well-mark.w3 { left: 17%; top: 73%; }
+
+.drought-map-caption {
+  position: absolute;
+  z-index: 6;
+  left: 24px;
+  top: 82px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: rgba(22, 18, 42, 0.7);
+  border: 1px solid rgba(217, 178, 106, 0.26);
+  color: var(--d-ivory);
+  font-size: 0.72rem;
+  font-weight: 500;
+  backdrop-filter: blur(6px);
+}
+
+.drought-state-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #d99a73;
+  box-shadow: 0 0 0 3px rgba(217, 154, 115, 0.2);
+}
+
+.drought-state-dot.wet {
+  background: #7fdbe4;
+  box-shadow: 0 0 0 3px rgba(127, 219, 228, 0.22), 0 0 12px rgba(127, 219, 228, 0.75);
+}
+
+/* ---------- Event card ---------- */
+.drought-card {
+  position: absolute;
+  z-index: 20;
+  right: 24px;
+  bottom: 100px;
+  width: min(460px, calc(100vw - 48px));
+  max-height: calc(100dvh - 180px);
+  overflow-y: auto;
+  padding: 18px;
+  border-radius: 16px;
+  background:
+    linear-gradient(180deg, rgba(53, 44, 82, 0.97) 0%, rgba(38, 31, 64, 0.975) 100%);
+  border: 1px solid rgba(217, 178, 106, 0.72);
+  box-shadow:
+    0 24px 64px rgba(7, 5, 18, 0.72),
+    inset 0 1px 0 rgba(255, 236, 197, 0.14),
+    inset 0 0 0 4px rgba(27, 25, 48, 0.32);
+  backdrop-filter: blur(10px);
+  scrollbar-width: thin;
+  scrollbar-color: rgba(217, 178, 106, 0.5) transparent;
+}
+
+.drought-card::before {
+  content: '';
+  position: absolute;
+  inset: 6px;
+  border: 1px solid rgba(217, 178, 106, 0.16);
+  border-radius: 11px;
+  pointer-events: none;
+}
+
+.drought-card-head {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+}
+
+.drought-portrait {
+  flex: 0 0 86px;
+  width: 86px;
+  height: 86px;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1.5px solid var(--d-gold);
+  box-shadow: 0 0 0 3px rgba(27, 25, 48, 0.6), 0 8px 18px rgba(8, 6, 18, 0.5);
+  background: #e8dfcb;
+}
+
+.drought-portrait.small {
+  flex-basis: 64px;
+  width: 64px;
+  height: 64px;
+}
+
+.drought-portrait img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 24%;
+}
+
+.drought-card-title {
+  min-width: 0;
+}
+
+.drought-eyebrow {
+  display: block;
+  margin-bottom: 2px;
+  color: var(--d-lantern);
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+}
+
+.drought-card-title h1 {
+  margin: 0;
+  color: var(--d-ivory);
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 1.72rem;
+  font-weight: 600;
+  line-height: 1.02;
+  letter-spacing: 0.005em;
+  text-wrap: balance;
+}
+
+.drought-card-title p {
+  margin: 4px 0 0;
+  color: var(--d-mist);
+  font-size: 0.72rem;
+}
+
+.drought-quote {
+  margin: 14px 0 12px;
+  padding: 0 0 0 12px;
+  border-left: 2px solid var(--d-blossom);
+  color: var(--d-ivory);
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 1.13rem;
+  font-style: italic;
+  line-height: 1.32;
+}
+
+.drought-choices {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.drought-choice {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-areas: 'main arrow' 'effects arrow';
+  align-items: center;
+  gap: 7px 10px;
+  width: 100%;
+  min-height: 82px;
+  padding: 11px 13px;
+  border-radius: 11px;
+  text-align: left;
+  cursor: pointer;
+  transition: transform 0.16s ease, border-color 0.16s ease, background 0.16s ease, box-shadow 0.16s ease;
+}
+
+.drought-choice.primary {
+  border: 1px solid #e5bd77;
+  background:
+    linear-gradient(135deg, rgba(207, 86, 60, 0.96) 0%, rgba(161, 57, 40, 0.97) 100%);
+  box-shadow: 0 8px 22px rgba(9, 6, 20, 0.42), inset 0 1px 0 rgba(255, 236, 200, 0.22);
+  color: var(--d-ivory);
+}
+
+.drought-choice.secondary {
+  border: 1px solid rgba(217, 178, 106, 0.36);
+  background: rgba(24, 20, 45, 0.72);
+  color: var(--d-ivory);
+}
+
+.drought-choice.primary:hover:not(:disabled) {
+  transform: translateY(-1px);
+  background: linear-gradient(135deg, #dd684f 0%, #b5462f 100%);
+  box-shadow: 0 10px 26px rgba(9, 6, 20, 0.52), 0 0 0 1px rgba(255, 196, 107, 0.35);
+}
+
+.drought-choice.secondary:hover:not(:disabled) {
+  transform: translateY(-1px);
+  border-color: var(--d-gold);
+  background: rgba(46, 39, 69, 0.95);
+}
+
+.drought-choice:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.drought-choice .choice-main {
+  grid-area: main;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.drought-choice .choice-main strong {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 1.24rem;
+  font-weight: 600;
+  line-height: 1.1;
+  color: #fff7e8;
+}
+
+.drought-choice .choice-detail {
+  color: rgba(242, 232, 213, 0.82);
+  font-size: 0.73rem;
+  line-height: 1.35;
+}
+
+.drought-choice.secondary .choice-detail {
+  color: var(--d-mist);
+}
+
+.drought-choice .choice-effects {
+  grid-area: effects;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.effect {
+  display: inline-flex;
+  align-items: center;
+  min-height: 21px;
+  padding: 2px 7px;
+  border-radius: 999px;
+  font-size: 0.64rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+}
+
+.effect.cost {
+  background: rgba(22, 16, 34, 0.45);
+  border: 1px solid rgba(255, 221, 197, 0.24);
+  color: #ffe3d4;
+}
+
+.drought-choice.secondary .effect.cost {
+  background: rgba(181, 70, 47, 0.16);
+  border-color: rgba(229, 134, 112, 0.34);
+  color: #ffc4b3;
+}
+
+.effect.gain {
+  background: rgba(79, 157, 166, 0.24);
+  border: 1px solid rgba(142, 222, 228, 0.36);
+  color: #c8f2f5;
+}
+
+.drought-choice.secondary .effect.gain {
+  background: rgba(79, 157, 166, 0.2);
+}
+
+.drought-arrow {
+  width: 17px;
+  height: 17px;
+  flex-shrink: 0;
+  transition: transform 0.16s ease;
+}
+
+.drought-choice > .drought-arrow {
+  grid-area: arrow;
+  color: var(--d-lantern);
+}
+
+.drought-choice:hover .drought-arrow {
+  transform: translateX(3px);
+}
+
+.drought-hint {
+  margin: 10px 0 0;
+  color: var(--d-mist);
+  font-size: 0.69rem;
+  line-height: 1.4;
+  text-align: center;
+}
+
+/* Outcome */
+.drought-outcome {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.compact-head .drought-card-title h1 {
+  font-size: 1.52rem;
+}
+
+.drought-outcome .drought-quote {
+  margin: 2px 0 0;
+  font-size: 1.04rem;
+}
+
+.drought-deltas {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+  margin-top: 2px;
+}
+
+.delta {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 7px 8px;
+  border-radius: 9px;
+  background: rgba(22, 18, 42, 0.62);
+  border: 1px solid rgba(217, 178, 106, 0.18);
+}
+
+.delta.wide {
+  grid-column: 1 / -1;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.delta > span {
+  color: var(--d-mist);
+  font-size: 0.58rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.delta strong {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  color: var(--d-ivory);
+  font-size: 0.8rem;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.delta strong .drought-arrow {
+  width: 11px;
+  height: 11px;
+  color: var(--d-mist);
+}
+
+.delta strong.good { color: #9ee3e8; }
+.delta strong.dry { color: #efb39a; }
+
+.delta em {
+  position: absolute;
+  right: 6px;
+  top: 5px;
+  font-style: normal;
+  font-size: 0.64rem;
+  font-weight: 700;
+  color: var(--d-mist);
+}
+
+.delta em.up { color: #93e2b7; }
+.delta em.down { color: #f1a184; }
+
+.delta.wide em {
+  position: static;
+}
+
+.drought-why {
+  margin: 0;
+  color: var(--d-mist);
+  font-size: 0.73rem;
+  line-height: 1.45;
+}
+
+.drought-why strong {
+  color: var(--d-gold);
+}
+
+.drought-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 2px;
+}
+
+.drought-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 10px 16px;
+  border-radius: 10px;
+  border: 1px solid #e7c07c;
+  background: linear-gradient(135deg, #d15d43 0%, #a83f2b 100%);
+  color: #fff8ea;
+  font-family: 'Cormorant Garamond', Georgia, serif !important;
+  font-size: 1.18rem;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 8px 22px rgba(9, 6, 20, 0.42), inset 0 1px 0 rgba(255, 236, 200, 0.22);
+  transition: transform 0.16s ease, filter 0.16s ease;
+}
+
+.drought-cta:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.08);
+}
+
+.drought-replay {
+  min-height: 44px;
+  border: none;
+  background: transparent;
+  color: var(--d-mist);
+  font-size: 0.74rem;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.drought-replay:hover {
+  color: var(--d-lantern);
+}
+
+/* ---------- Power dock ---------- */
+.drought-powers {
+  position: absolute;
+  z-index: 24;
+  left: 50%;
+  bottom: 14px;
+  transform: translateX(-50%);
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  width: min(720px, calc(100vw - 32px));
+  padding: 6px;
+  border-radius: 16px;
+  background: rgba(23, 19, 44, 0.88);
+  border: 1px solid rgba(217, 178, 106, 0.45);
+  box-shadow: 0 16px 40px rgba(6, 4, 16, 0.6);
+  backdrop-filter: blur(12px);
+}
+
+.drought-power {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+  min-height: 56px;
+  padding: 6px 10px;
+  border-radius: 11px;
+  border: 1px solid rgba(217, 178, 106, 0.22);
+  background: rgba(46, 39, 69, 0.66);
+  color: var(--d-ivory);
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.16s ease, background 0.16s ease, transform 0.16s ease;
+}
+
+.drought-power:hover:not(:disabled) {
+  transform: translateY(-1px);
+  border-color: var(--d-gold);
+  background: rgba(57, 48, 86, 0.95);
+}
+
+.drought-power.ready {
+  border-color: rgba(255, 196, 107, 0.72);
+  background: linear-gradient(180deg, rgba(67, 56, 98, 0.95) 0%, rgba(45, 37, 72, 0.95) 100%);
+  box-shadow: 0 0 0 1px rgba(255, 196, 107, 0.12), 0 0 20px rgba(255, 196, 107, 0.12);
+}
+
+.drought-power.used {
+  opacity: 0.68;
+}
+
+.drought-power:disabled {
+  cursor: default;
+}
+
+.drought-power .power-icon {
+  flex: 0 0 34px;
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  border-radius: 9px;
+  background: rgba(22, 18, 42, 0.6);
+  border: 1px solid rgba(217, 178, 106, 0.22);
+  color: #9fdde3;
+}
+
+.drought-power.ready .power-icon {
+  color: var(--d-lantern);
+  border-color: rgba(255, 196, 107, 0.4);
+}
+
+.drought-power .power-icon svg {
+  width: 22px;
+  height: 22px;
+}
+
+.drought-power .power-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+}
+
+.drought-power .power-copy strong {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 0.98rem;
+  font-weight: 600;
+  line-height: 1.05;
+  color: var(--d-ivory);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.drought-power .power-copy small {
+  font-size: 0.59rem;
+  line-height: 1.2;
+  color: var(--d-mist);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.drought-power.ready .power-copy small {
+  color: #f0d59c;
+}
+
+/* Inline message, above docks, never covers buttons */
+.drought-message {
+  position: absolute;
+  z-index: 26;
+  left: 50%;
+  bottom: 90px;
+  transform: translateX(-50%);
+  width: min(420px, calc(100vw - 32px));
+  padding: 9px 14px;
+  border-radius: 10px;
+  background: rgba(27, 25, 48, 0.96);
+  border: 1px solid var(--d-lantern);
+  color: var(--d-ivory);
+  font-size: 0.76rem;
+  line-height: 1.35;
+  text-align: center;
+  box-shadow: 0 12px 30px rgba(6, 4, 16, 0.6);
+}
+
+/* ---------- Phone-first layout ---------- */
+@media (max-width: 899px) {
+  .drought-top {
+    height: 54px;
+    padding: 0 10px;
+    gap: 8px;
+  }
+
+  .drought-brand-long { display: none; }
+  .drought-brand-short { display: inline; font-size: 0.95rem; }
+  .drought-brand { gap: 5px; }
+
+  .drought-stats { gap: 4px; }
+
+  .drought-stat {
+    min-height: 38px;
+    padding: 3px 7px;
+    border-radius: 8px;
+    gap: 4px;
+  }
+
+  .drought-stat.day,
+  .drought-stat.orb {
+    padding: 3px 6px;
+  }
+
+  .drought-stat.day .drought-stat-copy small {
+    font-size: 0;
+  }
+  .drought-stat.day .drought-stat-copy small::before {
+    content: 'Day';
+    font-size: 0.56rem;
+  }
+  .drought-stat.day .drought-stat-copy strong { font-size: 0.72rem; }
+  .drought-stat.orb .drought-stat-copy strong { font-size: 0.72rem; }
+  .drought-stat-icon { font-size: 0.78rem; }
+  .drought-stat-copy small { font-size: 0.52rem; letter-spacing: 0.04em; }
+  .drought-stat-copy strong { font-size: 0.74rem; }
+  .drought-stat-copy strong i { font-size: 0.6rem; }
+
+  .drought-mute {
+    padding: 0 8px;
+    min-height: 40px;
+    font-size: 0.62rem;
+  }
+
+  .drought-map-img {
+    object-position: 57% 42%;
+  }
+
+  .drought-map-caption {
+    left: 10px;
+    top: 64px;
+    right: 10px;
+    width: fit-content;
+    max-width: calc(100vw - 20px);
+    font-size: 0.63rem;
+    padding: 5px 10px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .drought-place-pin { font-size: 0.6rem; padding: 3px 7px 3px 5px; }
+  .drought-place-pin.headwaters { left: 50%; top: 17%; }
+  .drought-place-pin.riverbed { left: 43%; top: 34%; }
+  .drought-place-pin.village { left: 5%; top: 40%; }
+
+  .drought-card {
+    left: 8px;
+    right: 8px;
+    bottom: 78px;
+    width: auto;
+    max-height: 66dvh;
+    padding: 13px;
+    border-radius: 14px;
+  }
+
+  .drought-portrait { flex-basis: 66px; width: 66px; height: 66px; border-radius: 10px; }
+  .drought-card-title h1 { font-size: 1.44rem; }
+  .drought-eyebrow { font-size: 0.58rem; }
+  .drought-card-title p { font-size: 0.66rem; margin-top: 2px; }
+  .drought-quote { margin: 10px 0 9px; font-size: 1rem; padding-left: 10px; }
+  .drought-choice { min-height: 72px; padding: 9px 10px; gap: 5px 8px; }
+  .drought-choice .choice-main strong { font-size: 1.12rem; }
+  .drought-choice .choice-detail { font-size: 0.68rem; }
+  .effect { font-size: 0.58rem; padding: 2px 6px; }
+  .drought-hint { font-size: 0.63rem; margin-top: 8px; }
+  .compact-head .drought-card-title h1 { font-size: 1.3rem; }
+  .drought-portrait.small { flex-basis: 52px; width: 52px; height: 52px; }
+  .drought-outcome .drought-quote { font-size: 0.96rem; }
+  .drought-deltas { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .delta { padding: 6px 7px; }
+  .delta.wide { grid-column: 1 / -1; }
+  .drought-why { font-size: 0.68rem; }
+  .drought-cta { min-height: 46px; font-size: 1.06rem; }
+
+  .drought-powers {
+    bottom: 8px;
+    width: calc(100vw - 16px);
+    gap: 4px;
+    padding: 4px;
+    border-radius: 13px;
+  }
+
+  .drought-power {
+    min-height: 54px;
+    padding: 5px 5px;
+    gap: 4px;
+    border-radius: 9px;
+  }
+
+  .drought-power .power-icon {
+    flex-basis: 26px;
+    width: 26px;
+    height: 26px;
+    border-radius: 7px;
+  }
+  .drought-power .power-icon svg { width: 17px; height: 17px; }
+  .drought-power .power-copy strong { font-size: 0.76rem; }
+  .drought-power .power-copy small { font-size: 0.49rem; }
+
+  .drought-message { bottom: 72px; font-size: 0.7rem; }
+}
+
+@media (max-width: 370px) {
+  .drought-brand-short { display: none; }
+  .drought-stat.day { display: none; }
+  .drought-power .power-copy small { font-size: 0.47rem; }
+  .drought-place-pin.headwaters { display: none; }
+}
+
+/* Short phones: let the card scroll independently of the map */
+@media (max-width: 899px) and (max-height: 700px) {
+  .drought-card { max-height: 61dvh; }
+  .drought-quote { font-size: 0.92rem; margin: 8px 0 7px; }
+}
+
+/* Reduced motion */
+.reduced-motion .drought-map-img,
+.reduced-motion .drought-rain span,
+.reduced-motion .drought-river-shine path {
+  animation: none !important;
+}
+
+.reduced-motion .drought-rain {
+  display: none;
+}
+
+.reduced-motion .drought-map-img,
+.reduced-motion .drought-village-glow {
+  transition-duration: 0.01ms !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .drought-map-img,
+  .drought-rain span,
+  .drought-river-shine path {
+    animation: none !important;
+  }
+  .drought-rain { display: none; }
+  .drought-map-img,
+  .drought-village-glow {
+    transition-duration: 0.01ms !important;
+  }
+}

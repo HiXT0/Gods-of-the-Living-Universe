@@ -1,0 +1,2210 @@
+:root {
+  --parchment: #F0E9D9;
+  --parchment-card: #F6F1E4;
+  --parchment-deep: #E5DCC6;
+  --ink: #393C38;
+  --ink-soft: #5A5C54;
+  --moss: #68785B;
+  --teal: #547D7A;
+  --teal-dark: #3B5B58;
+  --ochre: #D1AC65;
+  --ochre-dark: #7A5C22;
+  --clay: #C27A55;
+  --clay-dark: #7E452A;
+  --brown: #89765E;
+  --stone: #D5D0C3;
+  --rule: #B8AE97;
+  --font-title: 'Instrument Serif', Georgia, serif;
+  --font-speech: 'Cormorant Garamond', Georgia, serif;
+  --font-ui: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--stone);
+  color: var(--ink);
+  font-family: var(--font-ui);
+  font-size: 14px;
+  line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+.reduced-motion *, .reduced-motion *::before, .reduced-motion *::after {
+  animation-duration: 0.01ms !important;
+  transition-duration: 0.01ms !important;
+}
+
+.app-shell {
+  min-height: 100vh;
+  max-width: 960px;
+  margin: 0 auto;
+  background: var(--parchment);
+  border-left: 1px solid var(--rule);
+  border-right: 1px solid var(--rule);
+  display: flex;
+  flex-direction: column;
+}
+
+@media (max-width: 640px) {
+  .app-shell {
+    border-left: none;
+    border-right: none;
+  }
+}
+
+h1, h2, h3 {
+  font-family: var(--font-title);
+  font-weight: 400;
+  letter-spacing: 0.01em;
+  margin: 0;
+  color: var(--ink);
+}
+
+h1 { font-size: 1.85rem; line-height: 1.15; }
+h2 { font-size: 1.45rem; line-height: 1.2; }
+h3 { font-size: 1.2rem; line-height: 1.25; }
+
+.speech {
+  font-family: var(--font-speech);
+  font-style: italic;
+  font-size: 1.08rem;
+  color: var(--ink);
+}
+
+/* Top bar */
+.top-bar {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  background: var(--parchment-card);
+  border-bottom: 1px solid var(--ink);
+  padding: 8px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.top-bar-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.atlas-brand {
+  font-family: var(--font-title);
+  font-size: 1.15rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.orb-timer {
+  font-variant-numeric: tabular-nums;
+  font-size: 0.85rem;
+  font-weight: 600;
+  padding: 3px 8px;
+  border: 1px solid var(--ink);
+  background: var(--parchment);
+  white-space: nowrap;
+}
+
+.orb-timer.active {
+  background: var(--ochre);
+  border-color: var(--ochre-dark);
+  color: var(--ink);
+}
+
+.meters {
+  display: flex;
+  gap: 10px;
+  flex: 1;
+  min-width: 200px;
+  align-items: center;
+}
+
+.meter {
+  flex: 1;
+  min-width: 96px;
+}
+
+.meter-head {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin-bottom: 2px;
+  font-variant-numeric: tabular-nums;
+}
+
+.meter-track {
+  height: 9px;
+  background: var(--stone);
+  border: 1px solid var(--ink);
+  overflow: hidden;
+}
+
+.meter-fill.aether { background: var(--teal); height: 100%; }
+.meter-fill.spark { background: var(--ochre); height: 100%; }
+.meter-fill.food { background: var(--moss); height: 100%; }
+.meter-fill.knowledge { background: var(--teal); height: 100%; }
+.meter-fill.coop { background: var(--brown); height: 100%; }
+.meter-fill.trust { background: var(--clay); height: 100%; }
+
+/* Main content */
+.main-content {
+  flex: 1;
+  padding: 12px 12px 86px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* Cards */
+.card {
+  background: var(--parchment-card);
+  border: 1px solid var(--ink);
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.card-subtle {
+  background: var(--parchment-deep);
+  border: 1px solid var(--rule);
+  padding: 10px;
+}
+
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+  border-bottom: 1px solid var(--rule);
+  padding-bottom: 6px;
+}
+
+.badge {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 2px 7px;
+  border: 1px solid var(--ink);
+  background: var(--parchment);
+  white-space: nowrap;
+}
+
+.badge.teal { background: var(--teal); color: #F6F1E4; border-color: var(--teal-dark); }
+.badge.ochre { background: var(--ochre); color: var(--ink); border-color: var(--ochre-dark); }
+.badge.clay { background: var(--clay); color: #F6F1E4; border-color: var(--clay-dark); }
+.badge.moss { background: var(--moss); color: #F6F1E4; border-color: var(--ink); }
+
+/* Buttons — strict >= 44px touch target */
+button, .btn {
+  min-height: 44px;
+  padding: 8px 14px;
+  font-family: var(--font-ui);
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--ink);
+  background: var(--parchment);
+  border: 1px solid var(--ink);
+  border-radius: 2px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  text-align: center;
+  line-height: 1.2;
+}
+
+button:hover:not(:disabled) {
+  background: var(--parchment-deep);
+}
+
+button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+  outline: 2px solid var(--teal-dark);
+  outline-offset: 2px;
+}
+
+button:disabled {
+  opacity: 0.48;
+  cursor: not-allowed;
+}
+
+button.primary {
+  background: var(--teal);
+  color: #F6F1E4;
+  border-color: var(--teal-dark);
+}
+
+button.primary:hover:not(:disabled) {
+  background: var(--teal-dark);
+}
+
+button.accent {
+  background: var(--ochre);
+  color: var(--ink);
+  border-color: var(--ochre-dark);
+}
+
+button.danger {
+  background: var(--clay);
+  color: #F6F1E4;
+  border-color: var(--clay-dark);
+}
+
+button.compact {
+  min-height: 44px;
+  padding: 6px 10px;
+  font-size: 0.82rem;
+}
+
+/* Inputs */
+input, select, textarea {
+  min-height: 44px;
+  padding: 8px 10px;
+  font-family: var(--font-ui);
+  font-size: 0.92rem;
+  color: var(--ink);
+  background: #FFFDF7;
+  border: 1px solid var(--ink);
+  border-radius: 2px;
+  width: 100%;
+}
+
+textarea {
+  min-height: 76px;
+  resize: vertical;
+}
+
+label.field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--ink-soft);
+}
+
+/* Layouts */
+.grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+@media (max-width: 520px) {
+  .grid-2, .grid-3 {
+    grid-template-columns: 1fr;
+  }
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.spread {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* Atlas Map */
+.atlas-frame {
+  border: 1px solid var(--ink);
+  background: var(--parchment);
+  overflow: hidden;
+}
+
+.atlas-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  touch-action: manipulation;
+}
+
+.map-site-btn {
+  cursor: pointer;
+}
+
+.map-site-btn:focus-visible circle.pin-ring {
+  stroke: var(--clay-dark);
+  stroke-width: 3;
+}
+
+/* Portrait */
+.portrait-box {
+  width: 92px;
+  height: 92px;
+  flex-shrink: 0;
+  border: 1px solid var(--ink);
+  background: var(--parchment-deep);
+  overflow: hidden;
+}
+
+.portrait-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Toast / notice */
+.toast {
+  border: 1px solid var(--ink);
+  border-left: 4px solid var(--teal);
+  background: var(--parchment-card);
+  padding: 8px 12px;
+  font-size: 0.88rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.toast.error {
+  border-left-color: var(--clay-dark);
+  background: #F6E6DC;
+}
+
+/* Bottom Nav */
+.bottom-nav {
+  position: fixed;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  max-width: 960px;
+  background: var(--parchment-card);
+  border-top: 1px solid var(--ink);
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  z-index: 40;
+}
+
+.nav-item {
+  border: none;
+  border-right: 1px solid var(--rule);
+  border-radius: 0;
+  background: transparent;
+  min-height: 54px;
+  padding: 4px 2px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.nav-item:last-child {
+  border-right: none;
+}
+
+.nav-item.active {
+  background: var(--parchment-deep);
+  color: var(--teal-dark);
+  box-shadow: inset 0 3px 0 var(--teal);
+}
+
+/* Dev panel */
+.dev-panel {
+  border: 1px dashed var(--brown);
+  background: #EAE2CF;
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.table-scroll {
+  overflow-x: auto;
+}
+
+table.atlas-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.84rem;
+}
+
+table.atlas-table th, table.atlas-table td {
+  border: 1px solid var(--rule);
+  padding: 6px 8px;
+  text-align: left;
+}
+
+table.atlas-table th {
+  background: var(--parchment-deep);
+  font-weight: 600;
+  text-transform: uppercase;
+  font-size: 0.72rem;
+  letter-spacing: 0.04em;
+}
+
+.muted {
+  color: var(--ink-soft);
+  font-size: 0.83rem;
+}
+
+.mono-num {
+  font-variant-numeric: tabular-nums;
+}
+
+.domain-choice {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+  padding: 12px;
+  border: 1px solid var(--ink);
+  background: var(--parchment);
+  gap: 4px;
+}
+
+.domain-choice.selected {
+  background: var(--parchment-deep);
+  box-shadow: inset 0 0 0 2px var(--teal-dark);
+}
+
+/* === Sample Redesign: Fullscreen Layered Atlas & Drying-River Scene === */
+.setup-minimal {
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 18px 14px 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.setup-hero {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.domain-choice-big {
+  min-height: 58px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 2px;
+  padding: 10px 14px;
+  text-align: left;
+}
+
+.atlas-top-bar {
+  padding: 8px 12px 6px;
+  gap: 6px;
+}
+
+.atlas-top-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+}
+
+.atlas-top-title {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.15;
+}
+
+.atlas-icon-btn {
+  min-height: 44px;
+  padding: 6px 10px;
+  font-size: 0.78rem;
+}
+
+.atlas-meters {
+  display: flex;
+  gap: 10px;
+  width: 100%;
+}
+
+.atlas-meters .meter {
+  flex: 1;
+  min-width: 0;
+}
+
+.atlas-main {
+  padding: 0 !important;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.atlas-scene-layout {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding-bottom: 92px;
+  min-height: calc(100dvh - 140px);
+  background: #e4dac2;
+}
+
+.atlas-map-stage {
+  position: relative;
+  flex: 1;
+  min-height: 300px;
+  overflow: hidden;
+}
+
+.atlas-map-shell {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 360px;
+  touch-action: none;
+  background: #e4dac2;
+}
+
+.atlas-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 360px;
+  cursor: grab;
+  user-select: none;
+}
+
+.atlas-svg.dragging {
+  cursor: grabbing;
+}
+
+.atlas-svg.targeting {
+  cursor: crosshair;
+}
+
+.atlas-target-banner {
+  position: absolute;
+  top: 8px;
+  left: 10px;
+  right: 64px;
+  z-index: 4;
+  background: #f0e9d9;
+  border: 1.5px solid #547d7a;
+  color: #393c38;
+  padding: 6px 10px;
+  border-radius: 6px;
+  font-size: 0.76rem;
+  line-height: 1.25;
+  box-shadow: 0 2px 6px rgba(57, 60, 56, 0.14);
+}
+
+.atlas-zoom-controls {
+  position: absolute;
+  right: 10px;
+  top: 10px;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.atlas-zoom-controls button {
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0;
+  font-size: 1rem;
+  font-weight: 700;
+  background: rgba(240, 233, 217, 0.94);
+  border: 1px solid #393c38;
+}
+
+.atlas-site-chip {
+  position: absolute;
+  left: 10px;
+  top: 10px;
+  z-index: 3;
+  min-height: 44px;
+  background: rgba(240, 233, 217, 0.94);
+  border: 1px solid #393c38;
+  font-size: 0.78rem;
+  text-transform: capitalize;
+}
+
+/* Scene portrait card over map */
+.scene-card {
+  position: relative;
+  z-index: 5;
+  margin: -28px 8px 8px;
+  padding: 10px 11px;
+  background: rgba(240, 233, 217, 0.97);
+  border: 1.5px solid #393c38;
+  border-radius: 6px;
+  box-shadow: 0 6px 18px rgba(57, 60, 56, 0.18);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.scene-header {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.scene-portrait-wrap {
+  width: 72px;
+  height: 72px;
+  flex: 0 0 72px;
+  border: 1.5px solid #393c38;
+  border-radius: 4px;
+  overflow: hidden;
+  background: #d5d0c3;
+}
+
+.scene-portrait-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.scene-copy {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.scene-speaker {
+  font-family: Georgia, serif;
+  font-size: 1rem;
+}
+
+.scene-line {
+  margin: 2px 0 0;
+  font-size: 0.82rem;
+  line-height: 1.3;
+}
+
+.scene-choices {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.scene-choice-btn {
+  min-height: 52px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  text-align: left;
+  padding: 8px 10px;
+  gap: 2px;
+  line-height: 1.2;
+}
+
+.scene-choice-btn small {
+  font-size: 0.72rem;
+  opacity: 0.85;
+  font-weight: 400;
+}
+
+.targeting-bar {
+  margin-top: 8px;
+}
+
+/* Living Atlas animations */
+@keyframes riverDash {
+  from { stroke-dashoffset: 48; }
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes smokeRise {
+  0% { transform: translateY(2px); opacity: 0.25; }
+  50% { transform: translateY(-4px); opacity: 0.65; }
+  100% { transform: translateY(-9px); opacity: 0.12; }
+}
+
+@keyframes cloudDrift {
+  0% { transform: translateX(0); }
+  50% { transform: translateX(26px); }
+  100% { transform: translateX(0); }
+}
+
+@keyframes walkerStep {
+  0%, 100% { transform: translate(0, 0); }
+  50% { transform: translate(-18px, -12px); }
+}
+
+@keyframes rainFall {
+  0% { transform: translate(12px, -24px); opacity: 0; }
+  30% { opacity: 0.72; }
+  100% { transform: translate(-16px, 44px); opacity: 0; }
+}
+
+@keyframes ringPulse {
+  0%, 100% { transform: scale(1); opacity: 0.9; }
+  50% { transform: scale(1.18); opacity: 0.45; }
+}
+
+.river-flow {
+  animation: riverDash 2.6s linear infinite;
+}
+
+.river-fill {
+  transition: stroke-width 1.4s ease, opacity 1.4s ease;
+}
+
+.fog-patch {
+  transition: opacity 1.2s ease;
+}
+
+.smoke-wisp {
+  animation: smokeRise 4.2s ease-in-out infinite;
+}
+
+.cloud-a {
+  animation: cloudDrift 18s ease-in-out infinite;
+}
+
+.cloud-b {
+  animation: cloudDrift 24s ease-in-out infinite reverse;
+}
+
+.walker-a {
+  animation: walkerStep 9s ease-in-out infinite;
+}
+
+.walker-b {
+  animation: walkerStep 12s ease-in-out infinite reverse;
+}
+
+.rain-drop {
+  animation: rainFall 0.95s linear infinite;
+}
+
+.target-ring,
+.orb-pulse {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: ringPulse 1.6s ease-in-out infinite;
+}
+
+.reduced-motion .river-flow,
+.reduced-motion .smoke-wisp,
+.reduced-motion .cloud-a,
+.reduced-motion .cloud-b,
+.reduced-motion .walker-a,
+.reduced-motion .walker-b,
+.reduced-motion .rain-drop,
+.reduced-motion .target-ring,
+.reduced-motion .orb-pulse {
+  animation: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .river-flow,
+  .smoke-wisp,
+  .cloud-a,
+  .cloud-b,
+  .walker-a,
+  .walker-b,
+  .rain-drop,
+  .target-ring,
+  .orb-pulse {
+    animation: none !important;
+  }
+}
+
+@media (min-width: 780px) {
+  .atlas-scene-layout {
+    min-height: calc(100dvh - 150px);
+  }
+  .atlas-scene-layout {
+    padding-bottom: 0;
+  }
+  .scene-card {
+    position: fixed;
+    left: 24px;
+    bottom: 84px;
+    width: 400px;
+    margin: 0;
+    z-index: 25;
+  }
+  .scene-portrait-wrap {
+    width: 96px;
+    height: 96px;
+    flex: 0 0 96px;
+  }
+}
+
+/* === Godling Creation & Solar System Progression === */
+.godling-preview-card {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 14px;
+}
+
+.godling-emblem {
+  width: 60px;
+  height: 60px;
+  flex: 0 0 60px;
+  border-radius: 50%;
+  border: 2.5px solid #547d7a;
+  background: #f0e9d9;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: inset 0 0 0 2px rgba(137, 118, 94, 0.25);
+}
+
+.progression-strip {
+  display: flex;
+  gap: 4px;
+  padding: 6px 8px;
+  background: #ebe2ce;
+  border-bottom: 1px solid #c9beaa;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.prog-step {
+  font-size: 0.7rem;
+  font-weight: 600;
+  padding: 3px 7px;
+  border-radius: 999px;
+  white-space: nowrap;
+  border: 1px solid #b6aa94;
+  color: #6b6356;
+  background: #f0e9d9;
+}
+
+.prog-step.done {
+  border-color: #68785b;
+  color: #4d5c42;
+  background: #e2e8d9;
+}
+
+.prog-step.active {
+  border-color: #393c38;
+  color: #f0e9d9;
+  background: #547d7a;
+}
+
+.atlas-mode-bar {
+  position: absolute;
+  top: 40px;
+  left: 10px;
+  z-index: 6;
+  display: flex;
+  gap: 6px;
+}
+
+.atlas-mode-bar button {
+  min-height: 40px;
+  padding: 4px 10px;
+  font-size: 0.76rem;
+  background: rgba(240, 233, 217, 0.94);
+}
+
+.atlas-mode-bar button.primary {
+  background: #547d7a;
+  color: #f0e9d9;
+}
+
+.solar-orrery-shell {
+  background: #dfd1b0;
+}
+
+/* === Species Naturalist Sketch & Early Civilization Hub === */
+.species-sketch-card {
+  border: 1.5px solid #393c38;
+  border-radius: 6px;
+  overflow: hidden;
+  box-shadow: inset 0 0 0 2px rgba(137, 118, 94, 0.2);
+}
+
+.species-sketch-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 240px;
+}
+
+.civ-stage-card {
+  background: linear-gradient(135deg, #f0e9d9 0%, #e7dec7 100%);
+  border: 1.5px solid #68785b;
+}
+
+.civ-stage-pill {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: #547d7a;
+  color: #f0e9d9;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+.civ-progress-track {
+  width: 100%;
+  height: 10px;
+  background: #d5d0c3;
+  border: 1px solid #89765e;
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.civ-progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #68785b 0%, #547d7a 100%);
+  transition: width 0.5s ease;
+}
+
+.god-sigil-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  display: inline-block;
+  border: 1px solid #393c38;
+  flex-shrink: 0;
+}
+
+.ledger-entry {
+  padding: 8px 10px;
+  border-left: 3px solid #89765e;
+  background: #f4eee0;
+}
+
+/* =====================================================================
+   CELESTIAL REALMS VISUAL REDESIGN (Phase 1: Opening + Region Map)
+   Palette: Night #1B1930 | Panel #2E2745 | Lavender #A996C4
+            Blossom #D88BB5 | Gold #D9B26A | Lantern #FFC46B
+            Vermilion #B5462F | Ivory #F2E8D5 | Water #4F9DA6
+   ===================================================================== */
+:root {
+  --cel-night: #1b1930;
+  --cel-panel: #2e2745;
+  --cel-panel-solid: rgba(46, 39, 69, 0.96);
+  --cel-lavender: #a996c4;
+  --cel-blossom: #d88bb5;
+  --cel-gold: #d9b26a;
+  --cel-gold-soft: rgba(217, 178, 106, 0.35);
+  --cel-lantern: #ffc46b;
+  --cel-vermilion: #b5462f;
+  --cel-vermilion-hi: #cf563c;
+  --cel-ivory: #f2e8d5;
+  --cel-water: #4f9da6;
+}
+
+body {
+  background: var(--cel-night) !important;
+  color: var(--cel-ivory) !important;
+}
+
+.app-shell {
+  background: var(--cel-night);
+  color: var(--cel-ivory);
+  min-height: 100dvh;
+}
+
+/* Slim Celestial Top Bar */
+.celestial-top-bar {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 8px;
+  background: rgba(27, 25, 48, 0.95);
+  border-bottom: 1px solid var(--cel-gold-soft);
+  backdrop-filter: blur(8px);
+}
+
+.celestial-top-stats {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 1;
+  min-width: 0;
+}
+
+.top-pill {
+  display: flex;
+  flex-direction: column;
+  padding: 4px 8px;
+  border-radius: 6px;
+  background: var(--cel-panel);
+  border: 1px solid var(--cel-gold-soft);
+  line-height: 1.1;
+  flex-shrink: 0;
+}
+
+.pill-label {
+  font-size: 0.6rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--cel-lavender);
+}
+
+.pill-value {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--cel-lantern);
+}
+
+.top-meter {
+  flex: 1;
+  min-width: 64px;
+  max-width: 112px;
+}
+
+.top-meter-head {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.64rem;
+  color: var(--cel-ivory);
+  margin-bottom: 2px;
+}
+
+.top-meter-track {
+  height: 6px;
+  border-radius: 999px;
+  background: #141225;
+  border: 1px solid rgba(217, 178, 106, 0.25);
+  overflow: hidden;
+}
+
+.top-meter-fill {
+  height: 100%;
+  transition: width 0.4s ease;
+}
+
+.top-meter-fill.aether {
+  background: linear-gradient(90deg, #3c7d85, var(--cel-water));
+}
+
+.top-meter-fill.spark {
+  background: linear-gradient(90deg, var(--cel-gold), var(--cel-lantern));
+}
+
+.celestial-top-actions {
+  display: flex;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.top-icon-btn {
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0;
+  border-radius: 6px;
+  background: var(--cel-panel);
+  border: 1px solid var(--cel-gold-soft);
+  color: var(--cel-ivory);
+  font-size: 0.95rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Gold-bordered panel with corner ornaments */
+.celestial-panel {
+  position: relative;
+  background: var(--cel-panel-solid);
+  border: 1.25px solid var(--cel-gold);
+  border-radius: 8px;
+  box-shadow: 0 10px 28px rgba(10, 8, 22, 0.62), inset 0 0 0 1px rgba(255, 196, 107, 0.14);
+  color: var(--cel-ivory);
+}
+
+.corner-ornament {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  border-color: var(--cel-lantern);
+  border-style: solid;
+  pointer-events: none;
+}
+
+.corner-ornament.tl { top: 4px; left: 4px; border-width: 2px 0 0 2px; }
+.corner-ornament.tr { top: 4px; right: 4px; border-width: 2px 2px 0 0; }
+.corner-ornament.bl { bottom: 4px; left: 4px; border-width: 0 0 2px 2px; }
+.corner-ornament.br { bottom: 4px; right: 4px; border-width: 0 2px 2px 0; }
+
+/* Bottom Navigation bar restyled for Celestial Realms */
+.bottom-nav {
+  background: rgba(27, 25, 48, 0.97) !important;
+  border-top: 1px solid var(--cel-gold-soft) !important;
+}
+
+.bottom-nav button {
+  color: var(--cel-lavender) !important;
+  background: transparent !important;
+  border: none !important;
+  min-height: 48px !important;
+}
+
+.bottom-nav button.active {
+  color: var(--cel-lantern) !important;
+  background: rgba(46, 39, 69, 0.72) !important;
+  box-shadow: inset 0 2px 0 var(--cel-gold);
+}
+
+/* === Opening Scene: Moonlit Bridge === */
+.celestial-opening {
+  position: relative;
+  min-height: 100dvh;
+  width: 100%;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background: var(--cel-night);
+  padding: 18px 12px 16px;
+  box-sizing: border-box;
+}
+
+.opening-bg-layer {
+  position: absolute;
+  inset: -4%;
+  background-size: cover;
+  background-position: center 35%;
+  background-repeat: no-repeat;
+  animation: celestialParallax 24s ease-in-out infinite alternate;
+  z-index: 0;
+}
+
+@keyframes celestialParallax {
+  0% { transform: scale(1.02) translate(0, 0); }
+  100% { transform: scale(1.06) translate(-1%, -1.2%); }
+}
+
+.opening-mist-layer {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg, rgba(27, 25, 48, 0.68) 0%, rgba(27, 25, 48, 0.12) 34%, rgba(27, 25, 48, 0.25) 62%, rgba(27, 25, 48, 0.88) 100%);
+  z-index: 1;
+  pointer-events: none;
+}
+
+.opening-lantern-glow {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 196, 107, 0.5) 0%, rgba(255, 196, 107, 0) 70%);
+  pointer-events: none;
+  z-index: 2;
+  animation: lanternFlicker 3.6s ease-in-out infinite alternate;
+}
+
+.opening-lantern-glow.glow-a { top: 8%; left: 16%; width: 72px; height: 72px; }
+.opening-lantern-glow.glow-b { top: 20%; left: 32%; width: 64px; height: 64px; animation-delay: 0.9s; }
+.opening-lantern-glow.glow-c { top: 24%; left: 7%; width: 84px; height: 84px; animation-delay: 1.7s; }
+
+@keyframes lanternFlicker {
+  0% { opacity: 0.45; transform: scale(0.95); }
+  50% { opacity: 0.82; transform: scale(1.08); }
+  100% { opacity: 0.55; transform: scale(1); }
+}
+
+.opening-petals-layer {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 3;
+}
+
+.falling-petal {
+  position: absolute;
+  top: -16px;
+  border-radius: 80% 10% 80% 10%;
+  background: linear-gradient(135deg, #f3bddb 0%, var(--cel-blossom) 100%);
+  opacity: 0.78;
+  animation: petalFall linear infinite;
+}
+
+@keyframes petalFall {
+  0% { transform: translate(0, -10px) rotate(0deg); opacity: 0; }
+  12% { opacity: 0.85; }
+  100% { transform: translate(-44px, 104dvh) rotate(320deg); opacity: 0; }
+}
+
+.opening-header {
+  position: relative;
+  z-index: 4;
+  text-align: center;
+  padding: 6px 8px 0;
+  text-shadow: 0 2px 14px rgba(10, 8, 22, 0.92);
+}
+
+.celestial-eyebrow {
+  display: inline-block;
+  font-size: 0.7rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--cel-lantern);
+  margin-bottom: 4px;
+}
+
+.celestial-title {
+  margin: 0;
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 1.95rem;
+  line-height: 1.08;
+  color: var(--cel-gold);
+  font-weight: 600;
+}
+
+.opening-subtitle {
+  margin: 6px auto 0;
+  max-width: 310px;
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 1rem;
+  line-height: 1.25;
+  color: var(--cel-ivory);
+}
+
+.opening-sheet {
+  position: relative;
+  z-index: 5;
+  padding: 14px 12px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 100%;
+  max-width: 440px;
+  margin: 0 auto;
+}
+
+.opening-domain-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+}
+
+.celestial-domain-btn {
+  min-height: 76px;
+  padding: 8px 4px;
+  border-radius: 6px;
+  background: rgba(27, 25, 48, 0.82);
+  border: 1px solid rgba(217, 178, 106, 0.35);
+  color: var(--cel-ivory);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  text-align: center;
+}
+
+.celestial-domain-btn.selected {
+  background: rgba(46, 39, 69, 0.98);
+  border: 1.5px solid var(--domain-accent, var(--cel-gold));
+  box-shadow: 0 0 12px rgba(255, 196, 107, 0.24), inset 0 0 0 1px rgba(242, 232, 213, 0.14);
+}
+
+.domain-glyph {
+  font-size: 1.25rem;
+  line-height: 1;
+  color: var(--domain-accent, var(--cel-gold));
+}
+
+.domain-label {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 0.98rem;
+  color: var(--cel-ivory);
+}
+
+.domain-hint {
+  font-size: 0.6rem;
+  line-height: 1.15;
+  color: var(--cel-lavender);
+}
+
+.celestial-field {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  font-size: 0.72rem;
+  color: var(--cel-lavender);
+}
+
+.celestial-field input {
+  min-height: 44px;
+  padding: 8px 12px;
+  border-radius: 6px;
+  background: #1b1930;
+  border: 1px solid var(--cel-gold-soft);
+  color: var(--cel-ivory);
+  font-size: 0.95rem;
+}
+
+.celestial-cta {
+  min-height: 48px;
+  padding: 8px 12px;
+  border-radius: 6px;
+  background: linear-gradient(180deg, var(--cel-vermilion-hi) 0%, var(--cel-vermilion) 100%);
+  border: 1px solid var(--cel-gold);
+  color: var(--cel-ivory);
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 1.05rem;
+  font-weight: 600;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  line-height: 1.15;
+  cursor: pointer;
+}
+
+.celestial-cta small {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 0.64rem;
+  font-weight: 500;
+  opacity: 0.92;
+}
+
+.celestial-secondary-btn {
+  min-height: 48px;
+  padding: 8px 10px;
+  border-radius: 6px;
+  background: rgba(27, 25, 48, 0.9);
+  border: 1px solid var(--cel-gold-soft);
+  color: var(--cel-ivory);
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 0.98rem;
+  font-weight: 600;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  line-height: 1.15;
+  cursor: pointer;
+}
+
+.celestial-secondary-btn small {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 0.63rem;
+  font-weight: 400;
+  color: var(--cel-lavender);
+}
+
+.opening-rule-note {
+  margin: 0;
+  text-align: center;
+  font-size: 0.68rem;
+  color: var(--cel-lavender);
+}
+
+/* === Full-Screen Celestial Region Map + Bottom Sheet === */
+.celestial-atlas-screen {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: calc(100dvh - 110px);
+  background: var(--cel-night);
+  overflow: hidden;
+}
+
+.celestial-mode-pills {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  z-index: 10;
+  display: flex;
+  gap: 4px;
+  background: rgba(27, 25, 48, 0.88);
+  padding: 3px;
+  border-radius: 8px;
+  border: 1px solid var(--cel-gold-soft);
+}
+
+.celestial-mode-pills button {
+  min-height: 36px;
+  padding: 4px 10px;
+  border-radius: 6px;
+  border: none;
+  background: transparent;
+  color: var(--cel-lavender);
+  font-size: 0.74rem;
+  font-weight: 600;
+}
+
+.celestial-mode-pills button.active {
+  background: var(--cel-panel);
+  color: var(--cel-lantern);
+  box-shadow: inset 0 0 0 1px var(--cel-gold);
+}
+
+.celestial-map-stage {
+  position: relative;
+  flex: 1;
+  min-height: 360px;
+  width: 100%;
+  overflow: hidden;
+}
+
+.celestial-map-shell {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 360px;
+  touch-action: none;
+  background: var(--cel-night);
+}
+
+.celestial-map-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 360px;
+  cursor: grab;
+  user-select: none;
+}
+
+.celestial-target-banner {
+  position: absolute;
+  top: 56px;
+  left: 10px;
+  right: 60px;
+  z-index: 12;
+  background: var(--cel-panel-solid);
+  border: 1px solid var(--cel-water);
+  color: var(--cel-ivory);
+  padding: 6px 10px;
+  border-radius: 6px;
+  font-size: 0.74rem;
+}
+
+.celestial-zoom-controls {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.celestial-zoom-controls button {
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0;
+  border-radius: 6px;
+  background: rgba(27, 25, 48, 0.9);
+  border: 1px solid var(--cel-gold-soft);
+  color: var(--cel-ivory);
+  font-size: 1.15rem;
+  font-weight: 600;
+}
+
+.celestial-bottom-sheet {
+  position: relative;
+  z-index: 15;
+  margin: -18px 8px 66px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.dilemma-sheet-head {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+}
+
+.dilemma-portrait-frame {
+  width: 78px;
+  height: 78px;
+  flex: 0 0 78px;
+  border-radius: 6px;
+  overflow: hidden;
+  border: 1.5px solid var(--cel-gold);
+  box-shadow: 0 0 12px rgba(255, 196, 107, 0.2);
+  background: var(--cel-night);
+}
+
+.dilemma-portrait-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.dilemma-copy {
+  flex: 1;
+  min-width: 0;
+}
+
+.dilemma-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 6px;
+  margin-bottom: 3px;
+}
+
+.dilemma-speaker {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 1.12rem;
+  color: var(--cel-gold);
+}
+
+.dilemma-role {
+  font-size: 0.64rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--cel-lavender);
+}
+
+.dilemma-speech {
+  margin: 0;
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 0.96rem;
+  line-height: 1.28;
+  color: var(--cel-ivory);
+}
+
+.dilemma-choices {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+/* Lantern & Petal SVG Animations */
+.lantern-pulse-a {
+  animation: lanternFlicker 3.2s ease-in-out infinite alternate;
+}
+
+.lantern-pulse-b {
+  animation: lanternFlicker 4.1s ease-in-out infinite alternate-reverse;
+}
+
+.svg-petal {
+  animation: cloudDrift 11s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .opening-bg-layer,
+  .opening-lantern-glow,
+  .falling-petal,
+  .lantern-pulse-a,
+  .lantern-pulse-b,
+  .svg-petal {
+    animation: none !important;
+  }
+}
+
+@media (min-width: 780px) {
+  .celestial-bottom-sheet {
+    position: fixed;
+    left: 50%;
+    transform: translateX(-50%);
+    bottom: 72px;
+    width: 440px;
+    margin: 0;
+  }
+}
+
+/* === Celestial Realms Toast & Exact 360x740 Viewport Fit Fixes === */
+.toast {
+  position: fixed !important;
+  top: 62px !important;
+  left: 10px !important;
+  right: 10px !important;
+  z-index: 50 !important;
+  background: rgba(46, 39, 69, 0.96) !important;
+  border: 1px solid var(--cel-gold) !important;
+  color: var(--cel-ivory) !important;
+  box-shadow: 0 6px 18px rgba(10, 8, 22, 0.65) !important;
+  font-size: 0.78rem !important;
+  padding: 6px 10px !important;
+  border-radius: 6px !important;
+}
+
+.toast button {
+  color: var(--cel-lantern) !important;
+  background: transparent !important;
+  border: 1px solid var(--cel-gold-soft) !important;
+  min-width: 32px !important;
+  min-height: 32px !important;
+}
+
+.toast.error {
+  border-color: var(--cel-vermilion) !important;
+  background: rgba(74, 28, 30, 0.96) !important;
+}
+
+.celestial-atlas-screen {
+  height: calc(100dvh - 112px) !important;
+  min-height: 0 !important;
+  overflow: hidden !important;
+}
+
+.celestial-map-stage {
+  flex: 1 1 auto !important;
+  min-height: 0 !important;
+}
+
+.celestial-map-shell,
+.celestial-map-svg {
+  min-height: 0 !important;
+  height: 100% !important;
+}
+
+.celestial-bottom-sheet {
+  flex: 0 0 auto !important;
+  margin: -16px 8px 6px !important;
+  padding: 10px !important;
+  gap: 8px !important;
+}
+
+.dilemma-portrait-frame {
+  width: 64px !important;
+  height: 64px !important;
+  flex: 0 0 64px !important;
+}
+
+.dilemma-speech {
+  font-size: 0.9rem !important;
+  line-height: 1.24 !important;
+}
+
+.celestial-cta,
+.celestial-secondary-btn {
+  min-height: 46px !important;
+}
+
+/* Guarantee zero overlap between Bottom Sheet and BottomNav at any phone height */
+.main-content.atlas-main {
+  padding-bottom: 64px !important;
+  height: 100dvh;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+}
+
+.celestial-atlas-screen {
+  flex: 1 1 auto !important;
+  height: auto !important;
+  min-height: 0 !important;
+}
+
+.celestial-bottom-sheet {
+  margin: -18px 8px 8px !important;
+  z-index: 20 !important;
+}
+
+.bottom-nav {
+  height: 58px !important;
+  padding: 2px 4px !important;
+  z-index: 45 !important;
+}
+
+/* Make painted celestial region map fill 100% of phone screen height */
+.celestial-map-stage {
+  position: relative !important;
+  flex: 1 1 auto !important;
+  width: 100% !important;
+  height: 100% !important;
+}
+
+.celestial-map-shell {
+  position: absolute !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+}
+
+.celestial-map-svg {
+  position: absolute !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  display: block !important;
+}
+
+.celestial-zoom-controls button:hover,
+.celestial-zoom-controls button:active,
+.celestial-zoom-controls button:focus-visible {
+  background: var(--cel-panel) !important;
+  color: var(--cel-lantern) !important;
+  border-color: var(--cel-gold) !important;
+}
+
+/* =====================================================================
+   FULL RESPONSIVE DUAL INTERFACE (Mobile 360px + Full Web View 900px+)
+   + Unified Celestial Realms Theme for All Screens
+   ===================================================================== */
+
+/* Desktop-only nav hidden on mobile */
+.desktop-top-nav {
+  display: none;
+}
+
+.opening-bg-desktop {
+  display: none;
+}
+
+.opening-layout {
+  position: relative;
+  z-index: 4;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  flex: 1;
+  width: 100%;
+  gap: 14px;
+}
+
+/* Unified Celestial Realms skin for every secondary screen */
+.main-content:not(.atlas-main) {
+  background: radial-gradient(circle at 50% 0%, #2a2244 0%, var(--cel-night) 58%);
+  color: var(--cel-ivory);
+  padding: 16px 14px 86px !important;
+  min-height: calc(100dvh - 58px);
+}
+
+.main-content:not(.atlas-main) h2,
+.main-content:not(.atlas-main) h3 {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  color: var(--cel-gold);
+}
+
+.card,
+.civ-stage-card {
+  background: rgba(46, 39, 69, 0.94) !important;
+  border: 1px solid var(--cel-gold-soft) !important;
+  color: var(--cel-ivory) !important;
+  box-shadow: 0 8px 22px rgba(8, 6, 18, 0.45) !important;
+}
+
+.card-subtle,
+.ledger-entry {
+  background: rgba(27, 25, 48, 0.85) !important;
+  border: 1px solid rgba(217, 178, 106, 0.25) !important;
+  color: var(--cel-ivory) !important;
+}
+
+.ledger-entry {
+  border-left: 3px solid var(--cel-gold) !important;
+}
+
+.muted {
+  color: var(--cel-lavender) !important;
+}
+
+.badge {
+  background: rgba(27, 25, 48, 0.88) !important;
+  border: 1px solid var(--cel-gold-soft) !important;
+  color: var(--cel-ivory) !important;
+}
+
+.badge.ochre {
+  border-color: var(--cel-lantern) !important;
+  color: var(--cel-lantern) !important;
+}
+
+.badge.moss {
+  border-color: var(--cel-water) !important;
+  color: #8ad4dc !important;
+}
+
+.badge.clay {
+  border-color: var(--cel-vermilion) !important;
+  color: #f39a86 !important;
+}
+
+.main-content button:not(.celestial-cta):not(.celestial-secondary-btn):not(.top-icon-btn):not(.desktop-nav-btn):not(.nav-item) {
+  background: rgba(27, 25, 48, 0.9);
+  border: 1px solid var(--cel-gold-soft);
+  color: var(--cel-ivory);
+}
+
+.main-content button.primary:not(.celestial-cta) {
+  background: linear-gradient(180deg, var(--cel-vermilion-hi) 0%, var(--cel-vermilion) 100%) !important;
+  border-color: var(--cel-gold) !important;
+  color: var(--cel-ivory) !important;
+}
+
+.main-content button.danger {
+  background: rgba(122, 34, 30, 0.85) !important;
+  border-color: #d97a66 !important;
+  color: var(--cel-ivory) !important;
+}
+
+.main-content input,
+.main-content select,
+.main-content textarea {
+  background: #1b1930 !important;
+  border: 1px solid var(--cel-gold-soft) !important;
+  color: var(--cel-ivory) !important;
+}
+
+.meter-track,
+.civ-progress-track {
+  background: #141225 !important;
+  border-color: rgba(217, 178, 106, 0.25) !important;
+}
+
+.meter-fill.aether {
+  background: linear-gradient(90deg, #3c7d85, var(--cel-water)) !important;
+}
+
+.meter-fill.spark {
+  background: linear-gradient(90deg, var(--cel-gold), var(--cel-lantern)) !important;
+}
+
+.civ-progress-fill {
+  background: linear-gradient(90deg, var(--cel-water), var(--cel-lantern)) !important;
+}
+
+.domain-choice {
+  background: rgba(27, 25, 48, 0.82) !important;
+  border: 1px solid rgba(217, 178, 106, 0.3) !important;
+  color: var(--cel-ivory) !important;
+}
+
+.domain-choice.selected {
+  background: rgba(46, 39, 69, 0.98) !important;
+  border-color: var(--cel-lantern) !important;
+  box-shadow: inset 0 0 0 1px var(--cel-gold) !important;
+}
+
+.species-sketch-card {
+  border-color: var(--cel-gold) !important;
+  box-shadow: 0 8px 24px rgba(8, 6, 18, 0.5) !important;
+}
+
+.portrait-box {
+  border-color: var(--cel-gold) !important;
+  background: var(--cel-night) !important;
+}
+
+.speech {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  color: var(--cel-ivory) !important;
+}
+
+/* ==================== DESKTOP / FULL WEB VIEW (>= 900px) ==================== */
+@media (min-width: 900px) {
+  /* Switch bottom nav to unified desktop top navigation bar */
+  .bottom-nav {
+    display: none !important;
+  }
+
+  .celestial-top-bar {
+    height: 60px;
+    padding: 0 24px;
+    gap: 20px;
+  }
+
+  .celestial-top-stats {
+    flex: 0 0 auto;
+    gap: 14px;
+  }
+
+  .desktop-top-nav {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex: 1;
+    justify-content: center;
+  }
+
+  .desktop-nav-btn {
+    min-height: 40px;
+    padding: 6px 14px;
+    border-radius: 6px;
+    border: 1px solid transparent;
+    background: transparent;
+    color: var(--cel-lavender);
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 0.82rem;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+    transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+  }
+
+  .desktop-nav-btn:hover {
+    color: var(--cel-ivory);
+    background: rgba(46, 39, 69, 0.6);
+  }
+
+  .desktop-nav-btn.active {
+    color: var(--cel-lantern);
+    background: var(--cel-panel);
+    border-color: var(--cel-gold);
+  }
+
+  /* Widescreen Opening Scene */
+  .opening-bg-mobile {
+    display: none;
+  }
+
+  .opening-bg-desktop {
+    display: block;
+    background-position: center center;
+  }
+
+  .celestial-opening {
+    padding: 36px 56px;
+    justify-content: center;
+  }
+
+  .opening-mist-layer {
+    background:
+      linear-gradient(90deg, rgba(27, 25, 48, 0.72) 0%, rgba(27, 25, 48, 0.16) 46%, rgba(27, 25, 48, 0.56) 100%);
+  }
+
+  .opening-layout {
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: space-between;
+    max-width: 1240px;
+    margin: 0 auto;
+    gap: 40px;
+    flex: 0 1 auto;
+    width: 100%;
+    padding-top: 12vh;
+  }
+
+  .opening-header {
+    text-align: left;
+    max-width: 540px;
+    padding: 0 0 24px;
+  }
+
+  .celestial-title {
+    font-size: 3.35rem;
+    line-height: 1.03;
+  }
+
+  .opening-subtitle {
+    margin: 14px 0 0;
+    max-width: 440px;
+    font-size: 1.24rem;
+    line-height: 1.35;
+  }
+
+  .opening-sheet {
+    margin: 0;
+    width: 400px;
+    flex: 0 0 400px;
+    padding: 20px 18px 16px;
+    gap: 12px;
+  }
+
+  .opening-domain-row {
+    gap: 8px;
+  }
+
+  .celestial-domain-btn {
+    min-height: 86px;
+  }
+
+  /* Full-Screen Desktop Region Map */
+  .main-content.atlas-main {
+    height: calc(100dvh - 60px) !important;
+    padding: 0 !important;
+    max-width: none !important;
+    overflow: hidden !important;
+  }
+
+  .celestial-atlas-screen {
+    height: 100% !important;
+  }
+
+  .celestial-mode-pills {
+    top: 16px;
+    left: 20px;
+  }
+
+  .celestial-zoom-controls {
+    top: 16px;
+    right: 20px;
+  }
+
+  .celestial-bottom-sheet {
+    position: fixed !important;
+    left: 24px !important;
+    bottom: 24px !important;
+    transform: none !important;
+    width: 430px !important;
+    margin: 0 !important;
+    padding: 14px 16px !important;
+    z-index: 30 !important;
+  }
+
+  .dilemma-portrait-frame {
+    width: 82px !important;
+    height: 82px !important;
+    flex: 0 0 82px !important;
+  }
+
+  .dilemma-speech {
+    font-size: 1rem !important;
+  }
+
+  .toast {
+    left: auto !important;
+    right: 84px !important;
+    top: 74px !important;
+    max-width: 380px !important;
+  }
+
+  /* Centered wide grid layout for all other desktop screens */
+  .main-content:not(.atlas-main) {
+    padding: 28px 32px 48px !important;
+  }
+
+  .main-content:not(.atlas-main) > .stack {
+    max-width: 1120px;
+    margin: 0 auto;
+    gap: 16px;
+  }
+}
+
+/* === Final Edge-to-Edge Full Web View Polish === */
+@media (min-width: 900px) {
+  .app-shell {
+    max-width: none !important;
+    width: 100% !important;
+    border-left: none !important;
+    border-right: none !important;
+    margin: 0 !important;
+  }
+
+  .toast {
+    top: 74px !important;
+    right: 82px !important;
+    left: auto !important;
+  }
+}
+
+.celestial-secondary-btn:hover,
+.celestial-secondary-btn:active,
+.celestial-secondary-btn:focus-visible {
+  background: rgba(46, 39, 69, 0.98) !important;
+  color: var(--cel-lantern) !important;
+  border-color: var(--cel-gold) !important;
+}
+
+.celestial-cta:hover,
+.celestial-cta:active,
+.celestial-cta:focus-visible {
+  background: linear-gradient(180deg, #d86046 0%, #b5462f 100%) !important;
+  color: var(--cel-ivory) !important;
+  border-color: var(--cel-lantern) !important;
+}
+
+.desktop-nav-btn:hover,
+.desktop-nav-btn:active,
+.desktop-nav-btn:focus-visible {
+  background: rgba(46, 39, 69, 0.92) !important;
+  color: var(--cel-lantern) !important;
+  border-color: var(--cel-gold-soft) !important;
+}
+
+.top-icon-btn:hover,
+.top-icon-btn:active,
+.top-icon-btn:focus-visible {
+  background: rgba(46, 39, 69, 0.98) !important;
+  color: var(--cel-lantern) !important;
+  border-color: var(--cel-gold) !important;
+}
+
+/* === Celestial Realms Progression Strip Overrides === */
+.progression-strip {
+  background: rgba(27, 25, 48, 0.94) !important;
+  border-bottom: 1px solid rgba(217, 178, 106, 0.3) !important;
+}
+
+.prog-step {
+  background: rgba(46, 39, 69, 0.8) !important;
+  border-color: rgba(217, 178, 106, 0.32) !important;
+  color: var(--cel-lavender) !important;
+}
+
+.prog-step.done {
+  background: rgba(79, 157, 166, 0.25) !important;
+  border-color: var(--cel-water) !important;
+  color: #a6e3e9 !important;
+}
+
+.prog-step.active {
+  background: linear-gradient(180deg, var(--cel-vermilion-hi) 0%, var(--cel-vermilion) 100%) !important;
+  border-color: var(--cel-lantern) !important;
+  color: var(--cel-ivory) !important;
+}
+
+.solar-orrery-shell {
+  background: #141226 !important;
+}
+
+@media (min-width: 900px) {
+  .celestial-mode-pills {
+    top: 48px !important;
+  }
+}
+
+.wild-map{width:100%;height:100%;touch-action:none;cursor:grab;background:#162d56}
+.map-label{font:600 11px Georgia,serif;fill:#fff;paint-order:stroke;stroke:#1b1930;stroke-width:3px}
+.map-zoom{position:absolute;right:12px;top:12px;display:grid;gap:8px}
+.next-step{position:relative;z-index:6;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;padding:8px 12px;background:#2e2745;border-bottom:1px solid #d9b26a;color:#f2e8d5}
+.spin{animation:spin 60s linear infinite;transform-origin:0 0}@keyframes spin{to{transform:rotate(360deg)}}
+.twinkle{animation:twinkle 4s ease-in-out infinite}@keyframes twinkle{50%{opacity:.15}}
+.reduced-motion .spin,.reduced-motion .twinkle{animation:none}
+.toast{top:auto!important;bottom:88px!important}
+.dev-panel{background:#2e2745!important;color:#f2e8d5}
+.dev-panel{position:fixed;right:8px;bottom:80px;z-index:40;width:min(360px,92vw);max-height:38vh;overflow:auto}

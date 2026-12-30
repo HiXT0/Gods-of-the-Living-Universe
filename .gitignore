@@ -1,0 +1,8 @@
+node_modules/
+dist/
+*.log
+*.zip
+.freebuff/
+screenshots/_pv-*
+screenshots/_preview-*
+screenshots/_tmp*
